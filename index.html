@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя 🌷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #c9a7eb 100%);
+            background-size: 200% 200%;
+            animation: bgMove 12s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes bgMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* ===== ЗАСТАВКА ===== */
+        .splash {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+            .splash.hidden {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .splash h2 {
+                font-size: 2rem;
+                color: #b3486b;
+                font-weight: 600;
+                animation: pulse 2.5s ease-in-out infinite;
+            }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .splash p {
+            color: #a87f95;
+            font-size: 1rem;
+            max-width: 320px;
+            line-height: 1.5;
+        }
+
+        #startBtn {
+            padding: 16px 44px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            color: #fff;
+            background: linear-gradient(135deg, #f78ca0, #c9a7eb);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(247, 140, 160, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            #startBtn:hover {
+                transform: translateY(-3px) scale(1.04);
+                box-shadow: 0 14px 30px rgba(247, 140, 160, 0.6);
+            }
+
+            #startBtn:active {
+                transform: translateY(0) scale(0.97);
+            }
+
+        /* ===== ЛЕТАЮЩИЕ ЛЕПЕСТКИ ===== */
+        .petal {
+            position: fixed;
+            top: -10vh;
+            font-size: 22px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .main {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s ease 0.3s;
+        }
+
+            .main.visible {
+                opacity: 1;
+            }
+
+        .card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 48px 40px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(180, 120, 150, 0.25);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            color: #b3486b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #a87f95;
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        .message {
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: #6d4a5c;
+            line-height: 1.5;
+            padding: 0 10px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+            .message.fade {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+        #nextBtn {
+            margin-top: 28px;
+            padding: 14px 34px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #fff;
+            background: linear-gradient(135deg, #f78ca0, #c9a7eb);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(247, 140, 160, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            #nextBtn:hover {
+                transform: translateY(-2px) scale(1.03);
+                box-shadow: 0 12px 28px rgba(247, 140, 160, 0.55);
+            }
+
+        .hearts {
+            margin-top: 26px;
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            color: #e58fa8;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 36px 24px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .message {
+                font-size: 1.15rem;
+            }
+
+            .splash h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ЗАСТАВКА ===== -->
+    <div class="splash" id="splash">
+        <h2>Для тебя 🌸</h2>
+        <p>Тут небольшая страница с тёплыми словами. Нажми, чтобы открыть</p>
+        <button id="startBtn">Открыть 🌷</button>
+    </div>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="main" id="main">
+        <div class="card">
+            <h1 id="title">Привет 🌸</h1>
+            <p class="subtitle">тут теплые слова для тебя когда ты будешь грустная</p>
+
+            <div class="message" id="message">Нажми на кнопку </div>
+
+            <button id="nextBtn">Нажимай!</button>
+
+            <div class="hearts" id="hearts"></div>
+        </div>
+    </div>
+
+    <!-- ===== МУЗЫКА ===== -->
+    <audio id="bgMusic" loop>
+        <!-- 👇 Положи music.mp3 рядом с этим файлом, или замени путь -->
+        <source src="lil.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 👇 Замени на её имя
+        const NAME = "настюшка";
+
+        // 👇 Твои фразы
+        const compliments = [
+            "Ты классно смеёшься ",
+            "С тобой всегда интересно болтать",
+            "У тебя отличный вкус",
+            "Ты умеешь делать день лучше",
+            "Надеюсь, у тебя всё хорошо сегодня ",
+            "Ты очень внимательная",
+            "С тобой легко и приятно",
+            "Ты сияешь, даже когда не стараешься ",
+            "Хорошего тебе дня, правда",
+            "Пусть сегодня будет что-то приятное",
+             "Ты классно смеёшься 😊",
+            "С тобой всегда интересно болтать",
+            "Ты умеешь делать день лучше",
+            "Ты очень внимательная",
+            "С тобой легко и приятно",
+            "Ты сияешь, даже когда не стараешься ✨",
+            "У тебя доброе сердце",
+            "Ты умеешь слушать — это редкость",
+            "С тобой спокойно и хорошо",
+            "У тебя отличное чувство юмора",
+            "Ты умеешь поддержать в нужный момент",
+            "С тобой не бывает скучно",
+            "Ты очень тёплый человек",
+            "Ты умеешь радоваться мелочам — это суперсила",
+            "У тебя лёгкая энергетика",
+            "Ты всегда находишь нужные слова",
+            "С тобой хочется дружить",
+            "Ты очень искренняя",
+            "У тебя классный вкус",
+            "У тебя очень красивая улыбка",
+            "Тебе идёт этот стиль",
+            "У тебя очень тёплый взгляд",
+            "У тебя отличный вкус в одежде",
+            "Надеюсь, у тебя всё хорошо сегодня 🌷",
+            "Хорошего тебе дня, правда",
+            "Пусть сегодня будет что-то приятное",
+            "Желаю тебе лёгкой недели",
+            "Пусть всё получится так, как ты хочешь",
+            "Пусть сегодня будет вкусный кофе",
+            "Пусть сегодня будет повод улыбнуться",
+            "Ты сегодня на 100% ✨",
+            "Официально объявляю тебя человеком дня 🏆",
+            "Ты как хорошая песня — поднимаешь настроение",
+            "Ты как тёплый плед в холодный день",
+            "Ты как солнце, только не жжёшь",
+            "Ты — причина, почему этот сайт вообще существует 🌸",
+            "Ты сегодня особенно классная",
+            "Ты — человек, с которым хочется пить чай и молчать",
+            "У тебя большие планы — и они тебе по силам",
+            "Ты умеешь вдохновлять",
+            "Ты много работаешь — это видно",
+            "Ты справишься, я в тебя верю",
+            "Ты растёшь — и это классно",
+            "У тебя есть вкус к жизни",
+            "Ты умеешь мечтать — не теряй это",
+            "Ты сильная, даже если сама так не думаешь",
+            "У тебя всё впереди",
+            "Ты уже многое сделала — не забывай об этом",
+            "Ты — 🌸",
+            "Ты — ✨",
+            "Ты — 💗",
+            "Ты — 🌷",
+            "Ты — ☀️",
+            "Ты сегодня супер",
+            "Хорошего дня!",
+            "Улыбнись ",
+            "Ты классная",
+            "Просто напоминание: ты молодец",
+            "Спасибо, что ты есть",
+            "Рад, что мы знакомы",
+            "Ты делаешь этот мир чуть теплее",
+            "С тобой этот сайт стал особенным",
+            "Этот сайт — просто повод сказать: ты классная ",
+        ];
+
+        const splash = document.getElementById("splash");
+        const startBtn = document.getElementById("startBtn");
+        const main = document.getElementById("main");
+        const music = document.getElementById("bgMusic");
+        const messageEl = document.getElementById("message");
+        const nextBtn = document.getElementById("nextBtn");
+        const heartsEl = document.getElementById("hearts");
+
+        document.getElementById("title").textContent = `Привет, ${NAME} 🌸`;
+
+        // 👇 Кнопка «Открыть»: запускает музыку и показывает контент
+        startBtn.addEventListener("click", () => {
+            // Запускаем музыку (клик = разрешение браузера)
+            music.volume = 0.5; // громкость 0..1
+            music.play().catch(err => {
+                console.log("Музыка не запустилась:", err);
+            });
+
+            // Скрываем заставку, показываем контент
+            splash.classList.add("hidden");
+            main.classList.add("visible");
+        });
+
+        // Комплименты
+        let pool = []; // оставшиеся фразы
+
+        function refillPool() {
+            // копируем массив и перемешиваем (Fisher–Yates)
+            pool = [...compliments];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+        }
+
+        function showNext() {
+            if (pool.length === 0) refillPool(); // все показали — начинаем заново
+            const next = pool.pop();
+
+            messageEl.classList.add("fade");
+            setTimeout(() => {
+                messageEl.textContent = next;
+                messageEl.classList.remove("fade");
+            }, 400);
+        }
+
+        nextBtn.addEventListener("click", showNext);
+
+        // Лепестки
+        const petals = ["🌸", "🌷", "💗", "✨", "🌺"];
+        for (let i = 0; i < 14; i++) {
+            const p = document.createElement("div");
+            p.className = "petal";
+            p.textContent = petals[Math.floor(Math.random() * petals.length)];
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.animationDuration = 6 + Math.random() * 8 + "s";
+            p.style.animationDelay = Math.random() * 8 + "s";
+            p.style.fontSize = 16 + Math.random() * 14 + "px";
+            document.body.appendChild(p);
+        }
+
+        // Сердечки по клику
+        nextBtn.addEventListener("click", () => {
+            heartsEl.textContent = "💗".repeat(Math.floor(Math.random() * 5) + 1);
+        });
+    </script>
+
+</body>
+</html>
